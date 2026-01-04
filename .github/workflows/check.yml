@@ -1,0 +1,12 @@
+on: [push, workflow_dispatch]
+name: check
+permissions:
+  contents: read
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm ci
+      - run: npx oxlint .
